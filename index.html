@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            color: #333333;
+            font-family: Arial, sans-serif;
+            padding: 40px 15px; /* Added side padding for mobile devices */
+            margin: 0;
+        }
+        .container {
+            border: 1px solid #999999;
+            background-color: #ffffff;
+            padding: 20px;
+            /* Responsive configuration */
+            width: 100%;
+            max-width: 320px; 
+            margin: 0 auto; /* Centers the box widthwise */
+            box-sizing: border-box; /* Ensures padding does not break layout width */
+        }
+        h1 {
+            font-size: 24px;
+            margin: 0 0 10px 0;
+        }
+        p {
+            margin: 0 0 15px 0;
+        }
+        input {
+            font-size: 16px;
+            padding: 5px;
+            width: 100px;
+        }
+        button {
+            font-size: 16px;
+            padding: 5px 15px;
+        }
+        #message {
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px dashed #666666;
+            background-color: #fafafa;
+            font-weight: bold;
+            text-align: center; /* Centers the feedback message text */
+        }
+        .stats-box {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        #restartBtn {
+            display: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Guessing Game</h1>
+        <p>Target: 1 to 100</p>
+
+        <input type="number" id="userInput">
+        <button id="guessBtn" onclick="checkGuess()">Guess</button>
+
+        <div id="message">Enter a number</div>
+
+        <div class="stats-box">
+            Attempts: <span id="attempts">0</span>
+        </div>
+
+        <button id="restartBtn" onclick="initGame()">Restart</button>
+    </div>
+
+    <script>
+        let secretNumber;
+        let attemptCount;
+
+        function initGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attemptCount = 0;
+            document.getElementById('attempts').innerText = attemptCount;
+            document.getElementById('message').innerText = "Enter a number";
+            document.getElementById('userInput').value = "";
+            document.getElementById('userInput').disabled = false;
+            document.getElementById('guessBtn').disabled = false;
+            document.getElementById('restartBtn').style.display = "none";
+        }
+
+        function checkGuess() {
+            const inputField = document.getElementById('userInput');
+            const userGuess = parseInt(inputField.value);
+            const messageElement = document.getElementById('message');
+
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                messageElement.innerText = "Error: Invalid Input";
+                return;
+            }
+
+            attemptCount++;
+            document.getElementById('attempts').innerText = attemptCount;
+
+            if (userGuess === secretNumber) {
+                messageElement.innerText = "Correct";
+                inputField.disabled = true;
+                document.getElementById('guessBtn').disabled = true;
+                document.getElementById('restartBtn').style.display = "block";
+            } else if (userGuess > secretNumber) {
+                messageElement.innerText = "Too High";
+                inputField.value = "";
+                inputField.focus();
+            } else {
+                messageElement.innerText = "Too Low";
+                inputField.value = "";
+                inputField.focus();
+            }
+        }
+
+        document.getElementById("userInput").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkGuess();
+            }
+        });
+
+        initGame();
+    </script>
+
+</body>
+</html>
